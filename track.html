@@ -8,40 +8,40 @@
   <title>Chirag Venkatesh | Portfolio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=IM+Fell+English:ital@0;1&amp;family=IM+Fell+English+SC&amp;family=Playfair+Display+SC:ital,wght@0,700;0,900;1,700;1,900&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700;800&amp;family=Silkscreen:wght@400;700&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="socials.css">
-  <link rel="stylesheet" href="atlas.css">
+  <link rel="stylesheet" href="term.css">
   <link rel="icon" type="image/png" href="2.jpg">
   <link rel="stylesheet" href="navigation.css">
   <script src="navigation.js" defer></script>
-  <meta name="theme-color" content="#0b0a09">
-  <script src="atlas.js" type="module"></script>
+  <meta name="theme-color" content="#000000">
+  <script src="term.js" type="module"></script>
 </head>
-<body class="atlas track-page">
+<body class="term track-page">
   <a class="skip-link" href="#page-content">Skip to content</a>
   <div class="sheet page-shell">
-  <header class="sheet-head track-topbar">
-    <a class="folio track-home-link" href="/?skipIntro=1" aria-label="Chirag Venkatesh home">C. Venkatesh<em>.</em></a>
-    <nav class="track-switcher" aria-label="Switch portfolio track">
+  <header class="statusbar track-topbar">
+    <a class="whoami track-home-link" href="/?skipIntro=1" aria-label="Chirag Venkatesh home"><span class="prompt">chirag@blr</span><span class="dim">:~$</span><span class="caret" aria-hidden="true"></span></a>
+    <nav class="seg track-switcher" aria-label="Switch portfolio track">
       <span class="track-switcher-pill" aria-hidden="true"></span>
-      <a href="/hardware" data-track-link="hardware"><b>I.</b>Hardware</a>
-      <a href="/software" data-track-link="software"><b>II.</b>Software</a>
-      <a href="/analyst" data-track-link="analyst"><b>III.</b>Analyst / GTM</a>
-      <a href="/socials" data-track-link="socials"><b>IV.</b>Socials</a>
+      <a href="/hardware" data-track-link="hardware">hardware</a>
+      <a href="/software" data-track-link="software">software</a>
+      <a href="/analyst" data-track-link="analyst">analyst</a>
+      <a href="/socials" data-track-link="socials">socials</a>
     </nav>
-    <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode"><svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg><svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M20.5 13.1A8.5 8.5 0 0 1 10.9 3.5a8.5 8.5 0 1 0 9.6 9.6Z"/></svg></button>
+    <div class="seg seg-theme" role="group" aria-label="Colour theme">
+      <button type="button" data-theme-set="dark">dark</button><button type="button" data-theme-set="light">light</button>
+    </div>
   </header>
 
   <div id="page-content" tabindex="-1">
   <div id="career-view">
-  <header class="track-hero plate">
-    <span class="plate-no" id="plate-no">Plate</span>
-    <span class="plate-no right">12&deg;58&prime;N &middot; 77&deg;35&prime;E</span>
-    <div class="plate-frame"><div class="plate-inner container">
-      <canvas class="starfield" data-starfield data-seed="5" data-density=".6" aria-hidden="true"></canvas>
+  <header class="tile track-hero">
+    <p class="tile-label"><span id="plate-no">track</span><span class="dim">12.97&deg;N &middot; 77.59&deg;E</span></p>
+    <div class="container">
+      <p class="term-prompt"><span class="prompt">chirag@blr</span><span class="dim">:~/</span><span id="track-eyebrow"></span><span class="dim">$</span> cat profile.md<span class="caret" aria-hidden="true"></span></p>
       <div class="header-content hero-layout">
         <div class="header-text-container hero-copy">
-          <p class="eyebrow" id="track-eyebrow"></p>
           <div class="name-section">
             <h1>Chirag Venkatesh</h1>
             <p class="title" id="track-title"></p>
@@ -58,46 +58,42 @@
         </div>
         <div class="profile-frame track-profile-frame">
           <img id="track-profile-image" src="profile-software.png" alt="Chirag Venkatesh working" class="profile-img">
-          <span class="profile-moon" aria-hidden="true"></span>
           <div class="availability-note"><span></span> Open to opportunities</div>
         </div>
       </div>
-    </div></div>
+    </div>
   </header>
 
-  <nav class="track-nav"><div class="container"><ul>
+  <nav class="track-nav" aria-label="On this page"><div class="container"><ul>
     <li><a href="#skills">Skills</a></li><li><a href="#experience">Experience</a></li>
     <li><a href="#projects" id="work-nav-label">Projects</a></li><li id="creator-nav" hidden><a href="#creator">Creator</a></li><li><a href="#education">Education</a></li>
   </ul></div></nav>
 
   <main>
-    <section id="skills"><div class="container"><p class="section-kicker">&sect; I &middot; Toolkit</p><h2>Core capabilities</h2><div class="capability-grid" id="skills-grid"></div></div></section>
-    <section id="experience"><div class="container"><p class="section-kicker">&sect; II &middot; Work</p><h2>Professional experience</h2><div class="timeline" id="experience-list"></div></div></section>
-    <section id="projects"><div class="container"><p class="section-kicker" id="work-kicker">&sect; III &middot; Selected builds</p><h2 id="work-title">Projects</h2><div class="projects-grid" id="projects-grid"></div><div class="analyst-reports" id="analyst-reports" hidden><h3 class="reports-heading">Research &amp; writing</h3><div class="report-grid" id="report-grid"></div><div class="recent-articles"><div class="recent-articles-heading"><div><span>Live from @wo0tz0</span><h3>Recent articles</h3></div><a href="https://x.com/wo0tz0" target="_blank" rel="noopener noreferrer">View profile ↗</a></div><div class="article-grid" id="article-grid"><p class="article-status">Checking for recent articles…</p></div></div></div><a class="github-activity" id="github-activity" href="https://github.com/notsomeonebutnoone" target="_blank" rel="noopener noreferrer" aria-label="View Chirag Venkatesh's GitHub activity"><div class="github-activity-heading"><div><span>Open-source activity</span><h3>GitHub contributions</h3></div><span class="github-activity-link">View profile ↗</span></div><div class="github-heatmap" id="github-heatmap" role="img" aria-label="Loading GitHub contribution activity"><span class="github-heatmap-status">Loading activity…</span></div></a></div></section>
+    <section id="skills"><div class="container"><p class="section-kicker">01 / toolkit</p><h2>Core capabilities</h2><div class="capability-grid" id="skills-grid"></div></div></section>
+    <section id="experience"><div class="container"><p class="section-kicker">02 / work</p><h2>Professional experience</h2><div class="timeline" id="experience-list"></div></div></section>
+    <section id="projects"><div class="container"><p class="section-kicker" id="work-kicker">03 / selected builds</p><h2 id="work-title">Projects</h2><div class="projects-grid" id="projects-grid"></div><div class="analyst-reports" id="analyst-reports" hidden><h3 class="reports-heading">Research &amp; writing</h3><div class="report-grid" id="report-grid"></div><div class="recent-articles"><div class="recent-articles-heading"><div><span>Live from @wo0tz0</span><h3>Recent articles</h3></div><a href="https://x.com/wo0tz0" target="_blank" rel="noopener noreferrer">View profile ↗</a></div><div class="article-grid" id="article-grid"><p class="article-status">Checking for recent articles…</p></div></div></div><a class="github-activity" id="github-activity" href="https://github.com/notsomeonebutnoone" target="_blank" rel="noopener noreferrer" aria-label="View Chirag Venkatesh's GitHub activity"><div class="github-activity-heading"><div><span>Open-source activity</span><h3>GitHub contributions</h3></div><span class="github-activity-link">View profile ↗</span></div><div class="github-heatmap" id="github-heatmap" role="img" aria-label="Loading GitHub contribution activity"><span class="github-heatmap-status">Loading activity…</span></div></a></div></section>
     <section id="creator" hidden><div class="container">
-      <p class="section-kicker">&sect; IV &middot; Creator &amp; distribution</p><h2>Content built from practice</h2>
+      <p class="section-kicker">04 / creator &amp; distribution</p><h2>Content built from practice</h2>
       <div class="projects-grid">
         <a class="project-link" href="https://www.instagram.com/creyn1um" target="_blank" rel="noopener noreferrer"><article class="project-card"><div class="project-topline"><span>Instagram</span><span>↗</span></div><h3>Short-form video</h3><p>2.8 million views on one reel and approximately 10,000 followers, as recorded in my résumé. I experiment with hooks, pacing, storytelling, editing, and captions.</p><div class="project-tech">Video editing · Hooks · Creator distribution</div></article></a>
         <a class="project-link" href="https://youtube.com/@creyn1um" target="_blank" rel="noopener noreferrer"><article class="project-card"><div class="project-topline"><span>YouTube</span><span>↗</span></div><h3>Video & livestreaming</h3><p>I create videos about technology, products, internet culture, and projects, handling scripting, structure, editing, presentation, and livestreaming.</p><div class="project-tech">Scriptwriting · Production · Livestreaming</div></article></a>
         <a class="project-link" href="https://x.com/wo0tz0" target="_blank" rel="noopener noreferrer"><article class="project-card"><div class="project-topline"><span>X / Twitter</span><span>↗</span></div><h3>Building in public</h3><p>I share products, technical experiments, automation workflows, and GTM observations, and use public conversations for discovery, outreach, and distribution.</p><div class="project-tech">Product discovery · Founder conversations · GTM</div></article></a>
       </div>
     </div></section>
-    <section id="education"><div class="container"><p class="section-kicker">&sect; V &middot; Foundation</p><h2>Education</h2><div class="education-card"><div class="education-header"><h3>PES University</h3><span class="year">2020 — 2024</span></div><p class="degree">B.Tech in Electronics and Communication Engineering</p><p class="minor">Minor in Computer Science Engineering · Bangalore, India</p></div></div></section>
+    <section id="education"><div class="container"><p class="section-kicker">05 / foundation</p><h2>Education</h2><div class="education-card"><div class="education-header"><h3>PES University</h3><span class="year">2020 — 2024</span></div><p class="degree">B.Tech in Electronics and Communication Engineering</p><p class="minor">Minor in Computer Science Engineering · Bangalore, India</p></div></div></section>
   </main>
-  <footer class="colophon"><p class="memento" aria-label="Memento mori">Memento Mori<span aria-hidden="true">.</span></p><span class="fig">Chirag Venkatesh &middot; Bangalore, India</span><div class="colophon-row"><span><a href="mailto:chirag42012@gmail.com">Email</a> &middot; <a href="https://github.com/notsomeonebutnoone" target="_blank" rel="noopener noreferrer">GitHub</a> &middot; <a href="https://linkedin.com/in/chiragvenkatesh" target="_blank" rel="noopener noreferrer">LinkedIn</a></span><a href="/">Explore another track &uarr;</a></div></footer>
+  <footer class="tile t-foot"><p class="memento" aria-label="Memento mori">MEMENTO MORI<span aria-hidden="true">_</span></p><div class="t-foot-links"><a href="mailto:chirag42012@gmail.com">Email</a><a href="https://github.com/notsomeonebutnoone" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://linkedin.com/in/chiragvenkatesh" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="/">all tracks &uarr;</a></div></footer>
   </div>
   <div id="socials-view" hidden></div>
   </div>
   </div>
   <template id="socials-template">
-  <header class="track-hero plate">
-    <span class="plate-no">Plate IV</span>
-    <div class="plate-frame"><div class="plate-inner container">
-      <canvas class="starfield" data-starfield data-seed="23" data-milkyway aria-hidden="true"></canvas>
-      <p class="eyebrow">Sphere IV &middot; Socials</p>
-      <h1>YouTube stats</h1>
-      <a class="youtube-channel" href="https://www.youtube.com/@creyn1um" target="_blank" rel="noopener noreferrer">@creyn1um ↗</a>
-    </div></div>
+  <header class="tile track-hero">
+    <p class="tile-label"><span>track 4/4</span><span class="dim">youtube</span></p>
+    <p class="term-prompt"><span class="prompt">chirag@blr</span><span class="dim">:~/socials$</span> stats --channel @creyn1um<span class="caret" aria-hidden="true"></span></p>
+    <h1>YouTube stats</h1>
+    <a class="youtube-channel" href="https://www.youtube.com/@creyn1um" target="_blank" rel="noopener noreferrer">@creyn1um ↗</a>
   </header>
   <main id="social-content">
     <section class="youtube-overview" aria-label="YouTube channel statistics"><div class="container">

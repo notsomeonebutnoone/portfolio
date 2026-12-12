@@ -76,9 +76,9 @@ function renderTrack(key) {
   document.documentElement.dataset.track = key;
   document.title = `Chirag Venkatesh | ${data.label}`;
   document.querySelector('meta[name="description"]').content = `Chirag Venkatesh — ${data.summary}`;
-  const numeral = { hardware: 'I', software: 'II', analyst: 'III' }[key];
-  $('track-eyebrow').textContent = `Sphere ${numeral} · ${data.label}`;
-  $('plate-no').textContent = `Plate ${numeral}`;
+  const number = { hardware: 1, software: 2, analyst: 3 }[key];
+  $('track-eyebrow').textContent = key;
+  $('plate-no').textContent = `track ${number}/4 · ${data.label}`;
   $('track-title').textContent = data.title;
   $('track-summary').textContent = data.summary;
   $('resume-link').href = data.resume;
@@ -89,9 +89,9 @@ function renderTrack(key) {
   $('skills-grid').innerHTML = data.skills.map(([title,items], i) => `<article class="capability-card"><span class="capability-number">0${i+1}</span><h3>${title}</h3><div>${items.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
   $('experience-list').innerHTML = data.experience.map(x => `<article class="timeline-item"><div class="timeline-header"><div><h3>${x.role}</h3><p class="company">${x.company}</p></div><span class="timeline-date">${x.date}</span></div><ul>${x.bullets.map(b=>`<li>${b}</li>`).join('')}</ul></article>`).join('');
   document.querySelector('#experience h2').textContent = `${key === 'analyst' ? 'Analyst / GTM' : key === 'hardware' ? 'Hardware' : 'Software'} work experience`;
-  $('projects-grid').innerHTML = data.projects.map(([title,desc,tech,url], index) => `${url?`<a href="${url}" target="_blank" rel="noopener noreferrer" class="project-link">`:''}<article class="project-card"><div class="project-topline"><span>Fig. ${index + 1}</span>${url?'<span>↗</span>':''}</div><h3>${title}</h3><p>${desc}</p><div class="project-tech">${tech}</div></article>${url?'</a>':''}`).join('');
+  $('projects-grid').innerHTML = data.projects.map(([title,desc,tech,url], index) => `${url?`<a href="${url}" target="_blank" rel="noopener noreferrer" class="project-link">`:''}<article class="project-card"><div class="project-topline"><span>#${String(index + 1).padStart(2, '0')}</span>${url?'<span>↗</span>':''}</div><h3>${title}</h3><p>${desc}</p><div class="project-tech">${tech}</div></article>${url?'</a>':''}`).join('');
   $('projects-grid').hidden = false;
-  $('work-kicker').textContent = isAnalyst ? '§ III · Products & research' : '§ III · Selected builds';
+  $('work-kicker').textContent = isAnalyst ? '03 / products & research' : '03 / selected builds';
   $('work-title').textContent = isAnalyst ? 'Projects & reports' : 'Projects';
   $('work-nav-label').textContent = isAnalyst ? 'Projects & reports' : 'Projects';
   $('analyst-reports').hidden = !isAnalyst;
@@ -182,5 +182,5 @@ renderTrack(currentTrack());
 
 // Each track is a dedicated URL; links use normal browser navigation.
 
-// atlas.js owns the theme toggle on every page.
+// term.js owns the theme toggle on every page.
 document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.querySelector(a.getAttribute('href'))?.scrollIntoView({behavior:'smooth'}); }));

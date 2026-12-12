@@ -15,7 +15,7 @@ test('social stats request only YouTube and omit cross-platform analytics', asyn
   assert.doesNotMatch(socialTemplate, /followers-chart|views-chart|resume-milestone|creator-work|new-uploads|most-popular/);
   assert.match(socialTemplate, /id="youtube-metrics"/);
   for (const section of ['latest', 'recent', 'top', 'popular']) assert.ok(socialTemplate.includes(`id="youtube-${section}"`));
-  const css = await readFile(new URL('atlas.css', root), 'utf8');
+  const css = await readFile(new URL('term.css', root), 'utf8');
   assert.match(css, /html\[data-track="socials"\].*--accent: #c4a0ff/);
   assert.match(css, /html\[data-theme="light"\]\[data-track="socials"\].*--accent: #7436b8/);
   for (const href of ['https://www.instagram.com/creyn1um/', 'https://x.com/wo0tz0', 'https://www.youtube.com/@crey2um']) {
