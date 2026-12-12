@@ -121,6 +121,7 @@ html.booting .tile { animation: none; opacity: 0; }
   "memento memento memento memento memento memento memento memento memento memento memento memento"; }
 .t-hero { grid-area: hero; display: flex; flex-direction: column; padding: clamp(18px, 2.6vw, 30px); container-type: inline-size; }
 .t-clock { grid-area: clock; }
+.clock-box { container-type: inline-size; }
 .t-sky { grid-area: sky; min-height: 250px; padding: 0; }
 .t-apps { grid-area: apps; display: flex; flex-direction: column; }
 .t-apps .apps { margin: auto 0; }
@@ -144,7 +145,7 @@ html.booting .tile { animation: none; opacity: 0; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
 
 .clock-box { display: grid; place-items: center; padding: 14px 10px 8px; border: 2px solid var(--line); border-radius: 10px; }
-.clock { font: 700 clamp(64px, 7.4vw, 108px)/1 var(--pixel); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+.clock { font: 700 clamp(44px, 22cqi, 112px)/1 var(--pixel); letter-spacing: .02em; font-variant-numeric: tabular-nums; }
 .clock .colon { animation: blink 1s steps(1) infinite; }
 .clock-date { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; font: 700 13px var(--mono); text-transform: uppercase; letter-spacing: .1em; }
 .clock-date .dim { font-weight: 500; }
@@ -236,7 +237,6 @@ html.booting .tile { animation: none; opacity: 0; }
     "news news news news news news"
     "player player player links links links"
     "memento memento memento memento memento memento"; }
-  .clock { font-size: clamp(54px, 10vw, 92px); }
 }
 @media (max-width: 680px) {
   .bento { grid-template-columns: minmax(0, 1fr); grid-template-areas: "hero" "clock" "sky" "apps" "fetch" "news" "player" "links" "meteor" "memento"; }
@@ -244,7 +244,6 @@ html.booting .tile { animation: none; opacity: 0; }
   .statusbar .seg-nav { order: 3; width: 100%; }
   .seg-nav > a { flex: 1; justify-content: center; padding: 7px 4px; font-size: 11px; letter-spacing: .03em; }
   .hero-name { margin-top: 18px; }
-  .clock { font-size: clamp(64px, 24vw, 104px); }
   .t-sky { min-height: 220px; }
   .t-meteor { min-height: 0; aspect-ratio: 4 / 5; }
   .apps { gap: 6px; }
