@@ -199,8 +199,9 @@ async function startArena() {
   const chips = [...document.querySelectorAll('.roster-chip')];
   let captionTimer = 0;
   try {
-    const { mountArena, ROSTER } = await import('./arena.js');
-    const arena = mountArena(canvas, {
+    const { mountArena, ROSTER, arenaDebug } = await import('./arena.js');
+    window.__arenaDebug = arenaDebug;
+    const arena = await mountArena(canvas, {
       reducedMotion,
       onAbility(index, override) {
         const f = ROSTER[index];
@@ -212,6 +213,7 @@ async function startArena() {
       }
     });
     stage.classList.add('is-live');
+    $('#arena-status').textContent = 'Live';
     const sync = () => {
       toggle.innerHTML = icon(arena.running ? 'pause' : 'play', 16);
       toggle.setAttribute('aria-label', arena.running ? 'Pause the arena' : 'Play the arena');
@@ -223,7 +225,7 @@ async function startArena() {
   } catch (err) {
     console.warn('Arena unavailable', err);
     stage.classList.add('is-fallback');
-    if (new URLSearchParams(location.search).has('debug')) $('.arena-fallback').textContent = `Arena error: ${err && err.message}`;
+    if (new URLSearchParams(location.search).has('debug')) $('.arena-fallback').textContent = `Arena error: ${err && err.message} (models loaded: ${window.__arenaDebug?.loaded ?? 'n/a'})`;
     $('#arena-status').textContent = 'Offline';
   }
 }

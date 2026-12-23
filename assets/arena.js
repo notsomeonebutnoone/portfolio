@@ -7,11 +7,41 @@ const ACCENT = 0xff4a2e;
 const R = 8.6; // arena radius
 
 export const ROSTER = [
-  { key: 'kaien', name: 'Kaien', ability: 'Crescent Cleave', note: 'Masked ronin. Throws crescent slashes across the ring.' },
-  { key: 'null', name: 'Null', ability: 'Breaker', note: 'Heavy knight. Shatters incoming attacks and slams a shockwave.' },
-  { key: 'raiju', name: 'Raiju', ability: 'Flash Step', note: 'Sprinter. Blinks behind a rival on a bolt of lightning.' },
-  { key: 'gravo', name: 'Gravo', ability: 'Orbit Fall', note: 'Monk. Lifts boulders into orbit, then drops them.' }
+  { key: 'kaien', name: 'Fumiriya', ability: 'Crescent Cleave', model: '/assets/fighters/sakurada-fumiriya.vrm', credit: 'Sakurada Fumiriya' },
+  { key: 'null', name: 'Shibu', ability: 'Breaker', model: '/assets/fighters/darkness-shibu.vrm', credit: 'Darkness Shibu' },
+  { key: 'raiju', name: 'Shino', ability: 'Flash Step', model: '/assets/fighters/sendagaya-shino.vrm', credit: 'Sendagaya Shino' }
 ];
+
+// Ready-made characters: CC0 sample avatars from pixiv's VRoid project.
+// They load through three-vrm; if that fails the primitive fighters stand in.
+async function loadModels() {
+  const out = {};
+  let GLTFLoader, VRMLoaderPlugin, VRMUtils;
+  try {
+    ({ GLTFLoader } = await import('three/addons/loaders/GLTFLoader.js'));
+    ({ VRMLoaderPlugin, VRMUtils } = await import('@pixiv/three-vrm'));
+  } catch (err) {
+    console.warn('VRM loader unavailable', err);
+    return { models: out, error: err };
+  }
+  const loader = new GLTFLoader();
+  loader.register(parser => new VRMLoaderPlugin(parser));
+  await Promise.all(ROSTER.map(async r => {
+    try {
+      const gltf = await loader.loadAsync(r.model);
+      const vrm = gltf.userData.vrm;
+      VRMUtils.removeUnnecessaryVertices(gltf.scene);
+      VRMUtils.combineSkeletons ? VRMUtils.combineSkeletons(gltf.scene) : VRMUtils.removeUnnecessaryJoints?.(gltf.scene);
+      VRMUtils.rotateVRM0(vrm);
+      vrm.scene.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
+      out[r.key] = vrm;
+    } catch (err) {
+      console.warn('Model failed', r.model, err);
+    }
+  }));
+  return { models: out, VRMUtils };
+}
+export const arenaDebug = { loaded: 0 };
 
 const rand = (a, b) => a + Math.random() * (b - a);
 const damp = (current, target, lambda, dt) => current + (target - current) * (1 - Math.exp(-lambda * dt));
@@ -31,7 +61,9 @@ function glowTexture() {
   return t;
 }
 
-export function mountArena(canvas, { onAbility = () => {}, reducedMotion = false } = {}) {
+export async function mountArena(canvas, { onAbility = () => {}, reducedMotion = false } = {}) {
+  const { models } = await loadModels();
+  arenaDebug.loaded = Object.keys(models).length;
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
   renderer.shadowMap.enabled = true;
@@ -306,6 +338,61 @@ export function mountArena(canvas, { onAbility = () => {}, reducedMotion = false
     }
   };
 
+  function weaponFor(key) {
+    const g = new THREE.Group();
+    const dark = mat(0x1c1c1c);
+    if (key === 'kaien') {
+      part(new THREE.BoxGeometry(0.06, 0.06, 0.24), dark, g, 0, 0, 0.08);
+      part(new THREE.BoxGeometry(0.12, 0.03, 0.03), dark, g, 0, 0, 0.21);
+      part(new THREE.BoxGeometry(0.03, 0.07, 1.0), mat(0xd6d6d6, { metalness: 0.6, roughness: 0.3 }), g, 0, 0, 0.72);
+    } else if (key === 'null') {
+      part(new THREE.BoxGeometry(0.08, 0.08, 0.32), dark, g, 0, 0, 0.1);
+      part(new THREE.BoxGeometry(0.4, 0.06, 0.06), dark, g, 0, 0, 0.28);
+      part(new THREE.BoxGeometry(0.3, 0.07, 1.6), mat(0x141416, { roughness: 0.45 }), g, 0, 0, 1.1);
+    } else return null;
+    return g;
+  }
+
+  function vrmBody(vrm, key) {
+    const root = new THREE.Group();
+    const holder = new THREE.Group();
+    holder.scale.setScalar(1.22);
+    holder.add(vrm.scene);
+    root.add(holder);
+    const v0 = vrm.meta?.metaVersion === '0';
+    const sx = v0 ? -1 : 1; // VRM 0.x normalized bones live in a frame turned 180 degrees
+    const n = name => vrm.humanoid.getNormalizedBoneNode(name);
+    const bones = {};
+    ['hips', 'spine', 'chest', 'neck', 'head', 'leftUpperArm', 'rightUpperArm', 'leftLowerArm', 'rightLowerArm',
+      'leftUpperLeg', 'rightUpperLeg', 'leftLowerLeg', 'rightLowerLeg', 'rightHand'].forEach(b => { bones[b] = n(b); });
+    const weapon = weaponFor(key);
+    if (weapon && bones.rightHand) {
+      const wrap = new THREE.Group();
+      if (v0) wrap.rotation.y = Math.PI;
+      wrap.add(weapon);
+      bones.rightHand.add(wrap);
+    }
+    const set = (b, x, y, z) => { if (bones[b]) bones[b].rotation.set(x * sx, y, z * sx); };
+    return {
+      root, vrm, materials: [],
+      pose(P, hop) {
+        set('rightUpperArm', P.armR, 0, 1.15);
+        set('leftUpperArm', P.armL, 0, -1.15);
+        set('rightLowerArm', 0, 0.35 + P.bend, 0);
+        set('leftLowerArm', 0, -0.35 - P.bend * 0.5, 0);
+        set('leftUpperLeg', P.legs, 0, 0);
+        set('rightUpperLeg', -P.legs, 0, 0);
+        set('leftLowerLeg', 0.12 + Math.max(0, -P.legs) * 1.1, 0, 0);
+        set('rightLowerLeg', 0.12 + Math.max(0, P.legs) * 1.1, 0, 0);
+        set('spine', P.lean * 0.6, 0, 0);
+        set('chest', P.lean * 0.4, 0, 0);
+        holder.position.y = hop;
+      },
+      update(dt) { vrm.update(dt); },
+      resetSprings() { vrm.springBoneManager?.reset?.(); }
+    };
+  }
+
   const specs = {
     kaien: { speed: 3.4, range: 6.5, cool: [2.0, 3.0], castTime: 0.55 },
     null: { speed: 2.4, range: 2.8, cool: [3.8, 5.2], castTime: 0.95 },
@@ -314,7 +401,7 @@ export function mountArena(canvas, { onAbility = () => {}, reducedMotion = false
   };
 
   ROSTER.forEach((r, index) => {
-    const body = builders[r.key]();
+    const body = models[r.key] ? vrmBody(models[r.key], r.key) : builders[r.key]();
     const a = (index / ROSTER.length) * Math.PI * 2 + 0.4;
     body.root.position.set(Math.sin(a) * R * 0.6, 0, Math.cos(a) * R * 0.6);
     scene.add(body.root);
@@ -323,7 +410,7 @@ export function mountArena(canvas, { onAbility = () => {}, reducedMotion = false
       vel: new THREE.Vector3(), yaw: a + Math.PI, phase: Math.random() * 6,
       state: 'move', t: 0, cool: rand(0.8, 2.5) + index * 0.6, target: null, retarget: 0,
       strafe: Math.random() < 0.5 ? 1 : -1, flash: 0, fired: false, lift: 0,
-      pose: { armR: 0, armL: 0, lean: 0, legs: 0 }
+      pose: { armR: 0, armL: 0, lean: 0, legs: 0, bend: 0 }
     });
   });
 
@@ -557,6 +644,7 @@ export function mountArena(canvas, { onAbility = () => {}, reducedMotion = false
       if (len > R - 0.4) dest.multiplyScalar((R - 0.4) / len);
       pos(f).set(dest.x, 0, dest.z);
       lightning(from, pos(f));
+      f.body.resetSprings?.();
       f.yaw = Math.atan2(tp.x - pos(f).x, tp.z - pos(f).z);
     }
   }
@@ -643,15 +731,21 @@ export function mountArena(canvas, { onAbility = () => {}, reducedMotion = false
     P.armL = damp(P.armL, armL, k, dt);
     P.lean = damp(P.lean, lean, 10, dt);
     P.legs = damp(P.legs, legs, 14, dt);
+    P.bend = damp(P.bend, f.state === 'cast' || f.state === 'parry' ? 0.6 : 0, 14, dt);
     const b = f.body;
-    b.armR.rotation.x = P.armR;
-    b.armL.rotation.x = P.armL;
-    b.armR.rotation.z = -0.12;
-    b.armL.rotation.z = 0.12;
-    b.legL.rotation.x = P.legs;
-    b.legR.rotation.x = -P.legs;
-    b.chest.rotation.x = P.lean;
-    b.hips.position.y = b.legL.children[0].geometry.parameters.height + hop + f.lift * 0.8;
+    if (b.pose) {
+      b.pose(P, hop + f.lift * 0.8);
+      b.update(dt);
+    } else {
+      b.armR.rotation.x = P.armR;
+      b.armL.rotation.x = P.armL;
+      b.armR.rotation.z = -0.12;
+      b.armL.rotation.z = 0.12;
+      b.legL.rotation.x = P.legs;
+      b.legR.rotation.x = -P.legs;
+      b.chest.rotation.x = P.lean;
+      b.hips.position.y = b.legL.children[0].geometry.parameters.height + hop + f.lift * 0.8;
+    }
     // Smooth turn.
     let dy = f.yaw - b.root.rotation.y;
     dy = Math.atan2(Math.sin(dy), Math.cos(dy));

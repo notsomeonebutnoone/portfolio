@@ -13,7 +13,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/site.css">
-  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+  <script type="importmap">{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+    "@pixiv/three-vrm": "https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3/lib/three-vrm.module.js"
+  } }</script>
   <script type="module" src="/assets/site.js"></script>
 </head>
 <body>
@@ -36,7 +40,7 @@
     <section id="top" class="hero section-dark" aria-labelledby="hero-title">
       <div class="container">
         <div id="arena" class="arena">
-          <canvas id="arena-canvas" aria-label="A live 3D arena where four original fighters battle with signature abilities. Drag to orbit the camera."></canvas>
+          <canvas id="arena-canvas" aria-label="A live 3D arena where three anime fighters battle with signature abilities. Drag to orbit the camera."></canvas>
           <div class="arena-hud arena-hud-top">
             <span class="tag tag-live"><span class="dot" aria-hidden="true"></span><span id="arena-status">Loading</span></span>
             <span class="tag">Arena 01</span>
@@ -44,10 +48,9 @@
           <p id="arena-caption" class="arena-caption" aria-live="polite"></p>
           <div class="arena-hud arena-hud-bottom">
             <ul class="roster" aria-label="Fighters">
-              <li class="roster-chip"><b>Kaien</b><span>Crescent Cleave</span></li>
-              <li class="roster-chip"><b>Null</b><span>Breaker</span></li>
-              <li class="roster-chip"><b>Raiju</b><span>Flash Step</span></li>
-              <li class="roster-chip"><b>Gravo</b><span>Orbit Fall</span></li>
+              <li class="roster-chip"><b>Fumiriya</b><span>Crescent Cleave</span></li>
+              <li class="roster-chip"><b>Shibu</b><span>Breaker</span></li>
+              <li class="roster-chip"><b>Shino</b><span>Flash Step</span></li>
             </ul>
             <div class="arena-controls">
               <span class="hint"><i data-icon="move" data-size="14"></i>Drag to orbit</span>
@@ -171,6 +174,7 @@
         <span class="footer-place"><i data-icon="mapPin" data-size="14"></i> Bengaluru, India</span>
         <span>Memento mori</span>
       </div>
+      <p class="credits">Arena fighters: Sakurada Fumiriya, Darkness Shibu and Sendagaya Shino, sample avatars by the <a href="https://vroid.com/en/studio" target="_blank" rel="noopener noreferrer">VRoid Project (pixiv)</a>, released under <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener noreferrer">CC0</a>. The arena and abilities are custom-built for this site.</p>
       <p class="giant" aria-hidden="true">CHIRAG</p>
     </div>
   </footer>

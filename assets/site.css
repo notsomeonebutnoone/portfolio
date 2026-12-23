@@ -260,6 +260,8 @@ a.work-row:hover .row-go { color: var(--accent); transform: translate(2px, -2px)
 .link-pill:hover { background: var(--grey-800); }
 .footer { padding: 32px 0 0; overflow: hidden; border-top: 1px solid var(--line-dark); }
 .footer-row { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 13px; color: var(--ink-inverse-muted); }
+.credits { margin-top: 16px; font-size: 12px; color: var(--ink-inverse-muted); max-width: 640px; }
+.credits a { color: var(--ink-inverse); }
 .footer-place { display: inline-flex; gap: 6px; align-items: center; }
 .giant { font-size: clamp(88px, 22vw, 330px); font-weight: 700; letter-spacing: -0.06em; line-height: 0.8; margin: 40px 0 -0.08em; color: var(--grey-850); text-align: center; user-select: none; }
 

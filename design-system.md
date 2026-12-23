@@ -15,3 +15,4 @@ One rule per line, with its reason. Dated when set or corrected.
 - 2026-12-23 · Motion: ease-out cubic-bezier(0.23,1,0.32,1), 150-300ms, press scales to 0.96, reduced motion respected.
 - 2026-12-23 · The arena's motion has one job: show the four fighters' abilities. The roster chip and caption name each move as it fires. It pauses off-screen and starts paused under reduced motion.
 - 2026-12-23 · All work lives in one index (assets/work-data.js) with filters, instead of separate software, hardware, GTM and social pages.
+- 2026-12-23 · Arena fighters are ready-made CC0 VRoid sample avatars (credited in the footer), slimmed to about 3 MB each; the primitive fighters load if they can't.
