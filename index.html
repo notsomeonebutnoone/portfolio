@@ -2,86 +2,177 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Chirag Venkatesh: systems engineering, software products, AI automation at Tenteron, and growth at Pump GTM.">
-  <meta property="og:title" content="Chirag Venkatesh | Engineer, founder &amp; creator">
-  <meta property="og:description" content="I build ideas into systems. Explore my work in hardware, software, growth, and content.">
-  <meta name="color-scheme" content="dark light">
-  <title>Chirag Venkatesh | Hardware · Software · Growth</title>
-  <script>try { if (localStorage.getItem('theme') === 'light') document.documentElement.dataset.theme = 'light'; } catch {}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chirag Venkatesh · Engineer, founder, creator</title>
+  <meta name="description" content="Chirag Venkatesh: software, hardware, AI automation at Tenteron and GTM at Pump GTM. All my work in one place.">
+  <meta property="og:title" content="Chirag Venkatesh · Engineer, founder, creator">
+  <meta property="og:description" content="I build ideas into systems. Software, hardware, growth and content in one place.">
+  <meta name="theme-color" content="#121212">
+  <link rel="icon" type="image/jpeg" href="/2.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="landing.css">
-  <link rel="icon" type="image/jpeg" href="2.jpg">
-  <script src="loader.js" defer></script>
-  <script src="particle-sphere.bundle.js" defer></script>
-  <script src="landing.js" defer></script>
-  <link rel="stylesheet" href="navigation.css">
-  <script src="navigation.js" defer></script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/site.css">
+  <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }</script>
+  <script type="module" src="/assets/site.js"></script>
 </head>
-<body class="preloading">
-  <div id="preloader" class="preloader" aria-label="Loading portfolio">
-    <canvas id="matrix-canvas" class="matrix-canvas" aria-hidden="true"></canvas>
-    <div class="preloader-content"><span id="name-reveal" class="name-reveal-text" data-name="CHIRAG VENKATESH"></span></div>
-  </div>
-  <noscript><style>.preloader{display:none}body.preloading{overflow:auto;height:auto}</style></noscript>
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <div class="page-shell">
-    <header class="site-header">
-      <div class="header-top">
-        <a class="signature" href="/" aria-label="Chirag Venkatesh home">Chirag Venkatesh<span>.</span></a>
-        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to light mode" title="Switch to light mode">
-          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
-          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M20.5 13.1A8.5 8.5 0 0 1 10.9 3.5a8.5 8.5 0 1 0 9.6 9.6Z"/></svg>
-        </button>
-      </div>
-      <p class="header-description">Hardware · Software · Growth</p>
-      <nav class="main-nav" aria-label="Main navigation"><a href="#about" aria-current="location">about</a><a href="/software">software</a><a href="/hardware">hardware</a><a href="/analyst">analyst/gtm</a><a href="/socials">socials</a></nav>
-    </header>
-    <main id="main" class="page-layout">
-      <div class="main-column">
-        <section id="about" class="about-section" aria-labelledby="about-title">
-          <div class="section-label"><h2 id="about-title"><span>~/</span>about</h2><span class="section-note">a little introduction</span></div>
-          <h1>I build ideas<br>into <span>systems.</span></h1>
-          <p class="intro">Engineer, founder of <a href="https://tenteron.com" target="_blank" rel="noopener noreferrer">Tenteron</a>, and GTM builder at <a href="https://pumpgtm.com/" target="_blank" rel="noopener noreferrer">Pump GTM</a>. I build software, automate workflows, and help technical products find their customers.</p>
-          <a class="text-link explore-link" href="#tracks">Explore my work <span aria-hidden="true">↓</span></a>
-          <figure class="hero-figure">
-            <a class="hero-image-link" href="assets/meteor-shower-red.png" target="_blank" rel="noopener noreferrer" aria-label="View the full meteor shower engraving"><img class="hero-image" src="assets/meteor-shower-red.png" alt="An antique engraving of a meteor shower over a village, with people looking up at the falling stars." fetchpriority="high"></a>
-            <figcaption><span>01 / A space for perspective</span><a href="assets/meteor-shower-red.png" target="_blank" rel="noopener noreferrer">View image ↗</a></figcaption>
-          </figure>
-        </section>
-        <section id="tracks" class="work-section" aria-labelledby="work-title">
-          <div class="section-label"><h2 id="work-title"><span>~/</span>work</h2><span class="section-note">choose a portfolio track</span></div>
-          <a href="/hardware" class="work-entry"><span class="work-index">01</span><div class="work-copy"><p class="track-role">Silicon to systems</p><h3>Hardware</h3><p>FPGA order books, embedded control, system integration, and hardware validation.</p><div class="track-tags"><span>FPGA</span><span>Validation</span><span>Embedded</span></div><span class="entry-link">Explore hardware <b aria-hidden="true">→</b></span></div><span class="work-arrow" aria-hidden="true">↗</span></a>
-          <a href="/software" class="work-entry"><span class="work-index">02</span><div class="work-copy"><p class="track-role">Logic into products</p><h3>Software</h3><p>Browser products, developer tools, AI agents, and business workflow automation.</p><div class="track-tags"><span>Python</span><span>React</span><span>AI agents</span></div><span class="entry-link">Explore software <b aria-hidden="true">→</b></span></div><span class="work-arrow" aria-hidden="true">↗</span></a>
-          <a href="/analyst" class="work-entry"><span class="work-index">03</span><div class="work-copy"><p class="track-role">Signals into strategy</p><h3>Analyst / GTM</h3><p>Prospect research, contextual outreach, creator content, and technical sales.</p><div class="track-tags"><span>GTM</span><span>Content</span><span>Automation</span></div><span class="entry-link">Explore analyst / GTM <b aria-hidden="true">→</b></span></div><span class="work-arrow" aria-hidden="true">↗</span></a>
-          <a href="/socials" class="work-entry"><span class="work-index">04</span><div class="work-copy"><p class="track-role">Ideas into stories</p><h3>Socials</h3><p>Videos, reels, and building in public. Latest uploads and popular work across my channels.</p><div class="track-tags"><span>YouTube</span><span>Instagram</span><span>Twitter</span></div><span class="entry-link">Explore socials <b aria-hidden="true">→</b></span></div><span class="work-arrow" aria-hidden="true">↗</span></a>
-        </section>
-        <section class="memento-section" aria-label="Memento Mori"><p class="memento"><span>MEMENTO</span><br><span>MORI</span><span class="memento-period" aria-hidden="true">.</span></p><span class="memento-mark" aria-hidden="true">✳</span></section>
-      </div>
-      <aside class="sidebar" aria-label="Interactive sphere and links">
-        <section class="sidebar-section sphere-section" aria-labelledby="sphere-title">
-          <h2 id="sphere-title">Interactive sphere</h2>
-          <div class="particle-sphere-stage" aria-label="Interactive particle sphere. Drag to rotate; click to scatter.">
-            <canvas id="particle-sphere" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="container header-row">
+      <a class="wordmark" href="/" aria-label="Chirag Venkatesh, home">Chirag Venkatesh</a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#activity">Activity</a>
+      </nav>
+      <a class="btn btn-nav" href="mailto:chirag42012@gmail.com">Get in touch</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero: the arena sits in the centre, the pitch sits under it. -->
+    <section id="top" class="hero section-dark" aria-labelledby="hero-title">
+      <div class="container">
+        <div id="arena" class="arena">
+          <canvas id="arena-canvas" aria-label="A live 3D arena where four original fighters battle with signature abilities. Drag to orbit the camera."></canvas>
+          <div class="arena-hud arena-hud-top">
+            <span class="tag tag-live"><span class="dot" aria-hidden="true"></span><span id="arena-status">Loading</span></span>
+            <span class="tag">Arena 01</span>
           </div>
-          <p class="sphere-hint">Drag to rotate &middot; click to scatter</p>
-        </section>
-        <section class="sidebar-section" aria-labelledby="status-title"><h2 id="status-title">Current status</h2><ul class="status-list"><li>founder, automation &amp; growth at <a href="https://tenteron.com" target="_blank" rel="noopener noreferrer">Tenteron</a></li><li>GTM &amp; growth at <a href="https://pumpgtm.com/" target="_blank" rel="noopener noreferrer">Pump GTM</a></li><li class="location">Bangalore, India</li></ul></section>
-        <section class="sidebar-section" aria-labelledby="links-title"><h2 id="links-title">Links</h2><ul class="text-links">
-          <li><a href="https://x.com/wo0tz0" target="_blank" rel="noopener noreferrer">twitter<span> @wo0tz0</span></a></li>
-          <li><a href="https://www.youtube.com/@creyn1um" target="_blank" rel="noopener noreferrer">youtube<span> @creyn1um</span></a></li>
-          <li><a href="https://www.instagram.com/creyn1um/" target="_blank" rel="noopener noreferrer">instagram<span> @creyn1um</span></a></li>
-          <li><a href="https://linkedin.com/in/chiragvenkatesh" target="_blank" rel="noopener noreferrer">linkedin<span> /in/chiragvenkatesh</span></a></li>
-          <li><a href="mailto:chirag42012@gmail.com" aria-label="Email Chirag Venkatesh" title="Compose an email to chirag42012@gmail.com">email<span> chirag42012@gmail.com</span></a></li>
-          <li><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=chirag42012%40gmail.com" target="_blank" rel="noopener noreferrer">open in gmail <span>compose in your browser &#8599;</span></a></li>
-        </ul></section>
-        <section class="sidebar-section" aria-labelledby="pages-title"><h2 id="pages-title">Explore</h2><ul class="page-links"><li><a href="/hardware">/hardware <span>silicon to systems</span></a></li><li><a href="/software">/software <span>logic into products</span></a></li><li><a href="/analyst">/analyst <span>signals into strategy</span></a></li><li><a href="/socials">/socials <span>ideas into stories</span></a></li></ul></section>
-        <p class="sidebar-motto">MEMENTO MORI <span aria-hidden="true">✳</span></p>
-      </aside>
-    </main>
-    <footer class="site-footer"><span>© 2026 Chirag Venkatesh</span><span>All rights reserved.</span><a href="#about">Back to top ↑</a></footer>
-  </div>
+          <p id="arena-caption" class="arena-caption" aria-live="polite"></p>
+          <div class="arena-hud arena-hud-bottom">
+            <ul class="roster" aria-label="Fighters">
+              <li class="roster-chip"><b>Kaien</b><span>Crescent Cleave</span></li>
+              <li class="roster-chip"><b>Null</b><span>Breaker</span></li>
+              <li class="roster-chip"><b>Raiju</b><span>Flash Step</span></li>
+              <li class="roster-chip"><b>Gravo</b><span>Orbit Fall</span></li>
+            </ul>
+            <div class="arena-controls">
+              <span class="hint"><i data-icon="move" data-size="14"></i>Drag to orbit</span>
+              <button id="arena-toggle" class="icon-btn" type="button" aria-label="Pause the arena"></button>
+            </div>
+          </div>
+          <p class="arena-fallback">The arena needs WebGL to run in this browser.</p>
+        </div>
+
+        <div class="hero-copy">
+          <p class="eyebrow eyebrow-dot">Bengaluru · Engineer · Founder · Creator</p>
+          <h1 id="hero-title">I build ideas into systems.</h1>
+          <p class="lead">Engineer, founder of Tenteron and GTM builder at Pump GTM. I build software and hardware, automate workflows, and help technical products find their customers.</p>
+          <div class="actions">
+            <a class="btn btn-primary" href="#work">See the work <i data-icon="arrowDown" data-size="16"></i></a>
+            <a class="btn btn-ghost" href="/resume.pdf" target="_blank" rel="noopener">Résumé <i data-icon="fileText" data-size="16"></i></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proof strip -->
+    <section class="stats section-light" aria-label="Highlights">
+      <div class="container stats-row">
+        <div class="stat"><span class="stat-num">381</span><span class="stat-label">comments on one startup feedback post</span></div>
+        <div class="stat"><span class="stat-num">2.8M</span><span class="stat-label">views on one Instagram reel</span></div>
+        <div class="stat"><span class="stat-num">~10K</span><span class="stat-label">Instagram followers, résumé snapshot</span></div>
+        <div class="stat"><span class="stat-num" data-gh-total>—</span><span class="stat-label">GitHub contributions, last 12 months</span></div>
+      </div>
+    </section>
+
+    <!-- Everything in one index -->
+    <section id="work" class="section section-light" aria-labelledby="work-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">01 · Work</p>
+            <h2 id="work-title">Everything I've built, in one place.</h2>
+          </div>
+          <p class="section-note">Products, tools, hardware, reports and content. Pick a lens to narrow it down.</p>
+        </div>
+        <div class="filter-bar">
+          <div id="work-filters" class="filters" role="group" aria-label="Filter work"></div>
+          <span id="work-count" class="muted mono"></span>
+        </div>
+        <ul id="work-list" class="work-list"></ul>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" class="section section-dark" aria-labelledby="exp-title">
+      <div class="container two-col">
+        <div class="col-side">
+          <p class="eyebrow">02 · Experience</p>
+          <h2 id="exp-title">Where I've worked.</h2>
+          <p class="section-note">Roles that match the lens you picked above stay bright.</p>
+          <div id="skills" class="skills"></div>
+          <a class="btn btn-light" href="/resume.pdf" target="_blank" rel="noopener">Download résumé <i data-icon="download" data-size="16"></i></a>
+        </div>
+        <ol id="experience-list" class="exp-list"></ol>
+      </div>
+    </section>
+
+    <!-- GitHub -->
+    <section id="activity" class="section section-light" aria-labelledby="activity-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">03 · Activity</p>
+            <h2 id="activity-title">What I've shipped lately.</h2>
+          </div>
+          <a class="btn btn-ghost-dark" href="https://github.com/notsomeonebutnoone" target="_blank" rel="noopener noreferrer"><i data-icon="github" data-size="16"></i> @notsomeonebutnoone</a>
+        </div>
+        <div class="card heat-card">
+          <div class="heat-stats">
+            <div><span class="stat-num-sm" id="gh-total">—</span><span class="muted">contributions in the last year</span></div>
+            <div><span class="stat-num-sm" id="gh-streak">—</span><span class="muted">day streak</span></div>
+            <div><span class="stat-num-sm" id="gh-best">—</span><span class="muted">most in a day</span></div>
+          </div>
+          <div id="gh-heatmap" class="heatmap" role="img" aria-label="GitHub contribution graph"></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><h3>Latest pull requests</h3><span class="muted mono">Open source and my own repos</span></div>
+          <ul id="gh-latest" class="pr-list"><li class="muted">Loading…</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feeds: shown only when they return something -->
+    <section id="videos" class="section section-light section-tight" aria-labelledby="videos-title" hidden>
+      <div class="container">
+        <div class="card-head"><h3 id="videos-title">Latest on YouTube</h3><a class="muted" href="https://www.youtube.com/@creyn1um" target="_blank" rel="noopener noreferrer">@creyn1um</a></div>
+        <div id="video-grid" class="video-grid"></div>
+      </div>
+    </section>
+    <section id="writing" class="section section-light section-tight" aria-labelledby="writing-title" hidden>
+      <div class="container">
+        <div class="card-head"><h3 id="writing-title">Writing on X</h3><a class="muted" href="https://x.com/wo0tz0" target="_blank" rel="noopener noreferrer">@wo0tz0</a></div>
+        <ul id="writing-list" class="feed-list"></ul>
+      </div>
+    </section>
+
+    <!-- Close -->
+    <section id="contact" class="section section-dark cta" aria-labelledby="cta-title">
+      <div class="container cta-inner">
+        <p class="eyebrow">04 · Contact</p>
+        <h2 id="cta-title">Building something? Let's talk.</h2>
+        <p class="lead">Email is the fastest way to reach me. Everything else I make lives on the links below.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="mailto:chirag42012@gmail.com"><i data-icon="mail" data-size="16"></i> chirag42012@gmail.com</a>
+        </div>
+        <div class="links" data-links></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer section-dark">
+    <div class="container">
+      <div class="footer-row">
+        <span>© <span id="year">2026</span> Chirag Venkatesh</span>
+        <span class="footer-place"><i data-icon="mapPin" data-size="14"></i> Bengaluru, India</span>
+        <span>Memento mori</span>
+      </div>
+      <p class="giant" aria-hidden="true">CHIRAG</p>
+    </div>
+  </footer>
 </body>
 </html>

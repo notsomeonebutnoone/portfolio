@@ -1,12 +1,11 @@
 {
-  "rewrites": [
-    { "source": "/hardware", "destination": "/track.html" },
-    { "source": "/software", "destination": "/track.html" },
-    { "source": "/analyst", "destination": "/track.html" },
-    { "source": "/socials", "destination": "/track.html" }
-  ],
   "functions": { "api/socials.js": { "maxDuration": 60 } },
   "redirects": [
-    { "source": "/hardware.html", "destination": "/hardware", "permanent": true }
+    { "source": "/software", "destination": "/?work=software#work", "permanent": false },
+    { "source": "/hardware", "destination": "/?work=hardware#work", "permanent": false },
+    { "source": "/hardware.html", "destination": "/?work=hardware#work", "permanent": false },
+    { "source": "/analyst", "destination": "/?work=gtm#work", "permanent": false },
+    { "source": "/socials", "destination": "/?work=content#work", "permanent": false },
+    { "source": "/track.html", "destination": "/#work", "permanent": false }
   ]
 }

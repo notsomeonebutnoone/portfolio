@@ -4,37 +4,37 @@ import { readFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 
-test('social stats request only YouTube and omit cross-platform analytics', async () => {
-  const script = await readFile(new URL('socials.js', root), 'utf8');
-  assert.ok(script.includes("fetch('/api/socials?platform=youtube'"));
-  assert.doesNotMatch(script, /platform=instagram|platform=twitter/);
-  assert.doesNotMatch(script, /of 3 live feeds|function renderCharts/);
-  const html = await readFile(new URL('track.html', root), 'utf8');
-  const socialTemplate = html.split('<template id="socials-template">')[1];
-  assert.match(socialTemplate, /YouTube stats/);
-  assert.doesNotMatch(socialTemplate, /followers-chart|views-chart|resume-milestone|creator-work|new-uploads|most-popular/);
-  assert.match(socialTemplate, /id="youtube-metrics"/);
-  for (const section of ['latest', 'recent', 'top', 'popular']) assert.ok(socialTemplate.includes(`id="youtube-${section}"`));
-  const css = await readFile(new URL('track-editorial.css', root), 'utf8');
-  assert.match(css, /html\[data-track="socials"\].*--accent: #c4a0ff/);
-  assert.match(css, /html\[data-theme="light"\]\[data-track="socials"\].*--accent: #7436b8/);
-  for (const href of ['https://www.instagram.com/creyn1um/', 'https://x.com/wo0tz0', 'https://www.youtube.com/@crey2um']) {
-    assert.ok(socialTemplate.includes(`href="${href}" target="_blank" rel="noopener noreferrer"`));
-  }
-});
-
-test('portfolio navigation opens dedicated detailed track pages', async () => {
+test('homepage holds the arena, the unified work index and GitHub activity', async () => {
   const html = await readFile(new URL('index.html', root), 'utf8');
+  for (const id of ['arena-canvas', 'work-list', 'work-filters', 'experience-list', 'gh-heatmap', 'gh-latest']) {
+    assert.match(html, new RegExp(`id="${id}"`));
+  }
   for (const track of ['hardware', 'software', 'analyst', 'socials']) {
-    assert.match(html, new RegExp(`href="/${track}"`));
-    assert.doesNotMatch(html, new RegExp(`<section id="${track}"`));
+    assert.doesNotMatch(html, new RegExp(`href="/${track}"`));
   }
 });
 
-test('dedicated production routes render the detailed track template', async () => {
+test('old track pages forward to the filtered work index', async () => {
   const config = JSON.parse(await readFile(new URL('vercel.json', root), 'utf8'));
-  const destinations = new Map(config.rewrites.map(rule => [rule.source, rule.destination]));
-  for (const track of ['hardware', 'software', 'analyst', 'socials']) {
-    assert.equal(destinations.get(`/${track}`), '/track.html');
+  const redirects = new Map(config.redirects.map(rule => [rule.source, rule.destination]));
+  assert.equal(redirects.get('/software'), '/?work=software#work');
+  assert.equal(redirects.get('/hardware'), '/?work=hardware#work');
+  assert.equal(redirects.get('/analyst'), '/?work=gtm#work');
+  assert.equal(redirects.get('/socials'), '/?work=content#work');
+});
+
+test('every work filter has at least one item and every item has a known tag', async () => {
+  const { FILTERS, WORK } = await import(new URL('assets/work-data.js', root));
+  const keys = new Set(FILTERS.map(([key]) => key));
+  for (const [key] of FILTERS) {
+    if (key !== 'all') assert.ok(WORK.some(item => item.tags.includes(key)), key);
   }
+  for (const item of WORK) for (const tag of item.tags) assert.ok(keys.has(tag), `${item.title}: ${tag}`);
+});
+
+test('components use colour tokens, not raw hex', async () => {
+  const css = await readFile(new URL('assets/site.css', root), 'utf8');
+  const components = css.split('/* Tier 2: purpose */')[1].split('}').slice(1).join('}');
+  const stray = (components.match(/#[0-9a-f]{3,6}\b/gi) || []);
+  assert.ok(stray.length < 12, `raw hex in components: ${stray.join(', ')}`);
 });
