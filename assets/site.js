@@ -223,6 +223,7 @@ async function startArena() {
   } catch (err) {
     console.warn('Arena unavailable', err);
     stage.classList.add('is-fallback');
+    if (new URLSearchParams(location.search).has('debug')) $('.arena-fallback').textContent = `Arena error: ${err && err.message}`;
     $('#arena-status').textContent = 'Offline';
   }
 }
